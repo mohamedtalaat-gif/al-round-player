@@ -1,0 +1,1040 @@
+{
+ "documents": [
+  {
+   "name": "null",
+   "value": null,
+   "expect": "one object"
+  },
+  {
+   "name": "a list",
+   "value": [],
+   "expect": "one object"
+  },
+  {
+   "name": "a string",
+   "value": "rounds",
+   "expect": "one object"
+  },
+  {
+   "name": "a number",
+   "value": 3,
+   "expect": "one object"
+  },
+  {
+   "name": "unknown top field",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ],
+    "colour": "red"
+   },
+   "expect": "unknown field \"colour\""
+  },
+  {
+   "name": "rounds missing",
+   "value": {},
+   "expect": "\"rounds\" must be a list"
+  },
+  {
+   "name": "rounds an object",
+   "value": {
+    "rounds": {}
+   },
+   "expect": "\"rounds\" must be a list"
+  },
+  {
+   "name": "rounds empty",
+   "value": {
+    "rounds": []
+   },
+   "expect": "\"rounds\" is empty"
+  },
+  {
+   "name": "title a number",
+   "value": {
+    "title": 5,
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "title must be text"
+  },
+  {
+   "name": "unit with spaces",
+   "value": {
+    "unit": " u ",
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "unit has spaces at its ends"
+  },
+  {
+   "name": "threshold a string",
+   "value": {
+    "high_threshold": "1",
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "high_threshold must be a finite number"
+  },
+  {
+   "name": "threshold huge",
+   "value": {
+    "high_threshold": 1e+300,
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "high_threshold is larger than"
+  },
+  {
+   "name": "round entry not an object",
+   "value": {
+    "rounds": [
+     5
+    ]
+   },
+   "expect": "not an object"
+  },
+  {
+   "name": "round zero",
+   "value": {
+    "rounds": [
+     {
+      "round": 0,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"round\" must be a whole number from 1"
+  },
+  {
+   "name": "round fractional",
+   "value": {
+    "rounds": [
+     {
+      "round": 1.5,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"round\" must be a whole number from 1"
+  },
+  {
+   "name": "round as text",
+   "value": {
+    "rounds": [
+     {
+      "round": "1",
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"round\" must be a whole number from 1"
+  },
+  {
+   "name": "round missing",
+   "value": {
+    "rounds": [
+     {
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"round\" must be a whole number from 1"
+  },
+  {
+   "name": "round repeated",
+   "value": {
+    "rounds": [
+     {
+      "round": 2,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     },
+     {
+      "round": 2,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "does not come after round 2"
+  },
+  {
+   "name": "rounds descending",
+   "value": {
+    "rounds": [
+     {
+      "round": 3,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     },
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "does not come after round 3"
+  },
+  {
+   "name": "round with an unknown field",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "pool": [],
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "unknown field \"pool\""
+  },
+  {
+   "name": "note too long",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "note is longer than 200"
+  },
+  {
+   "name": "candidates missing",
+   "value": {
+    "rounds": [
+     {
+      "round": 1
+     }
+    ]
+   },
+   "expect": "\"candidates\" must be a list with at least one entry"
+  },
+  {
+   "name": "candidates empty",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": []
+     }
+    ]
+   },
+   "expect": "\"candidates\" must be a list with at least one entry"
+  },
+  {
+   "name": "candidates an object",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": {}
+     }
+    ]
+   },
+   "expect": "\"candidates\" must be a list"
+  },
+  {
+   "name": "candidate not an object",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       "a"
+      ]
+     }
+    ]
+   },
+   "expect": "not an object"
+  },
+  {
+   "name": "candidate null",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       null
+      ]
+     }
+    ]
+   },
+   "expect": "not an object"
+  },
+  {
+   "name": "id missing",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": null,
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id must be text"
+  },
+  {
+   "name": "id a number",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": 5,
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id must be text"
+  },
+  {
+   "name": "id empty",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "",
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id cannot be empty"
+  },
+  {
+   "name": "id with edge spaces",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": " a",
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id has spaces at its ends"
+  },
+  {
+   "name": "id with a newline",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a\nb",
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id contains a control character"
+  },
+  {
+   "name": "id with a NUL",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a\u0000b",
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id contains a control character"
+  },
+  {
+   "name": "id too long",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "predicted": 0.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id is longer than 200"
+  },
+  {
+   "name": "duplicate id",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0
+       },
+       {
+        "id": "a",
+        "predicted": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "id \"a\" is used twice in this round"
+  },
+  {
+   "name": "predicted missing",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "predicted must be a finite number"
+  },
+  {
+   "name": "predicted as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": "2"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "predicted must be a finite number"
+  },
+  {
+   "name": "predicted null",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": null
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "predicted must be a finite number"
+  },
+  {
+   "name": "predicted huge",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 1e+300
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "predicted is larger than"
+  },
+  {
+   "name": "predicted list",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": [
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "predicted must be a finite number"
+  },
+  {
+   "name": "interval one number",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": [
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "two numbers"
+  },
+  {
+   "name": "interval three numbers",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": [
+         0,
+         0,
+         0
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "two numbers"
+  },
+  {
+   "name": "interval as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": "0,1"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "two numbers"
+  },
+  {
+   "name": "interval with text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": [
+         "0",
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "interval low must be a finite number"
+  },
+  {
+   "name": "interval reversed",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": [
+         1,
+         -1
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "low end above its high end"
+  },
+  {
+   "name": "interval misses the prediction",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 5,
+        "interval": [
+         0,
+         1
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "does not contain the predicted value"
+  },
+  {
+   "name": "interval and ci_width",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "interval": [
+         -1,
+         1
+        ],
+        "ci_width": 2
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "give \"interval\" or \"ci_width\", not both"
+  },
+  {
+   "name": "ci_width negative",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "ci_width": -1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "ci_width cannot be negative"
+  },
+  {
+   "name": "ci_width as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "ci_width": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "ci_width must be a finite number"
+  },
+  {
+   "name": "uncertainty negative",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "uncertainty": -0.1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "uncertainty cannot be negative"
+  },
+  {
+   "name": "ei negative",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "ei": -1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "ei cannot be negative"
+  },
+  {
+   "name": "ei as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "ei": "high"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "ei must be a finite number"
+  },
+  {
+   "name": "combined huge",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "combined": 1000000000000.0
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "combined is larger than"
+  },
+  {
+   "name": "reason empty",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "reason": ""
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "reason cannot be empty"
+  },
+  {
+   "name": "reason a number",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "reason": 3
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "reason must be text"
+  },
+  {
+   "name": "label with a tab",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "label": "a\tb"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "label contains a control character"
+  },
+  {
+   "name": "proposed as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "proposed": "yes"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"proposed\" must be true or false"
+  },
+  {
+   "name": "proposed as a number",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "proposed": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "\"proposed\" must be true or false"
+  },
+  {
+   "name": "measured without a proposal",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "measured": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "a measured value on a compound that was not proposed"
+  },
+  {
+   "name": "measured with proposed false",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "proposed": false,
+        "measured": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "a measured value on a compound that was not proposed"
+  },
+  {
+   "name": "measured as text",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "proposed": true,
+        "measured": "1"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "measured must be a finite number"
+  },
+  {
+   "name": "measured huge",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "proposed": true,
+        "measured": -1e+300
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "measured is larger than"
+  },
+  {
+   "name": "unknown candidate field",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "smiles": "CCO"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "unknown field \"smiles\""
+  },
+  {
+   "name": "a misspelled field",
+   "value": {
+    "rounds": [
+     {
+      "round": 1,
+      "candidates": [
+       {
+        "id": "a",
+        "predicted": 0.0,
+        "predicted_value": 1
+       }
+      ]
+     }
+    ]
+   },
+   "expect": "unknown field \"predicted_value\""
+  }
+ ]
+}

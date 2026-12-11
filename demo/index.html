@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>al-round-player demo</title>
+<style>
+  body { margin: 0; padding: 2rem 1rem; background: #0f1826; color: #e1e8f2; font-family: system-ui, sans-serif; }
+  body.light { background: #f2f5f9; color: #0e1726; }
+  main { max-width: 52rem; margin: 0 auto; }
+  h1 { font-size: 1.4rem; margin: 0 0 0.3rem; }
+  p { color: #93a3ba; font-size: 0.95rem; line-height: 1.5; }
+  body.light p { color: #51627b; }
+  button { font: inherit; margin: 0.4rem 0 1rem; padding: 0.2rem 0.8rem; background: transparent; color: inherit; border: 1px solid #2b3d57; border-radius: 5px; cursor: pointer; }
+</style>
+<main>
+  <h1>al-round-player</h1>
+  <p>A synthetic active-learning loop: 300 candidates with a hidden property, a Gaussian-process model that is refitted after every round, and five rounds that propose twenty compounds each (the last has proposals only, still waiting for the bench). Step through the rounds, switch between the model before the round, the proposals and the measurements, and watch how the error and the coverage of the stated interval move. The data are made by <code>scripts/make-demo.mjs</code> from a fixed seed and belong to nobody.</p>
+  <button id="theme" type="button">Light theme</button>
+  <al-round-player src="rounds.json"></al-round-player>
+</main>
+<script type="module" src="../src/al-round-player.js"></script>
+<script type="module">
+  const el = document.querySelector('al-round-player');
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const light = document.body.classList.toggle('light');
+    if (light) el.setAttribute('theme', 'light'); else el.removeAttribute('theme');
+    e.target.textContent = light ? 'Dark theme' : 'Light theme';
+  });
+</script>

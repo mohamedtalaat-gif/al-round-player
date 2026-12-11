@@ -1,0 +1,29 @@
+{
+  "name": "al-round-player",
+  "version": "1.0.0",
+  "description": "A web component that replays an active-learning loop round by round: the predicted value and uncertainty of every candidate, the compounds a round proposed, what the bench measured, and how the error, the coverage of the stated interval and the hit rate moved from round to round.",
+  "type": "module",
+  "main": "src/al-round-player.js",
+  "exports": {
+    ".": "./src/al-round-player.js",
+    "./core": "./src/core.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node scripts/check-test-count.mjs test --min 72",
+    "test:runner": "node --test",
+    "demo-data": "node scripts/make-demo.mjs"
+  },
+  "license": "MIT",
+  "author": "Muhammad Talaat",
+  "repository": "github:mohamedtalaat-gif/al-round-player",
+  "keywords": [
+    "web-component",
+    "active-learning",
+    "cheminformatics",
+    "blood-brain-barrier",
+    "uncertainty"
+  ]
+}
